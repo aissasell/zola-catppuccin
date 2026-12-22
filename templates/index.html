@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+  <section class="hero">
+    <h1 class="hero__title">{{ section.title | default(value=config.title) }}</h1>
+    {% if section.description %}
+      <p class="hero__tagline">{{ section.description }}</p>
+    {% elif config.extra.tagline %}
+      <p class="hero__tagline">{{ config.extra.tagline }}</p>
+    {% endif %}
+    {% if section.content %}
+      <div class="hero__intro prose">
+        {{ section.content | safe }}
+      </div>
+    {% endif %}
+    <div class="hero__actions">
+      {% if "projects/_index.md" in section.subsections %}
+        <a class="btn btn--primary" href="{{ get_url(path='projects/') }}">View projects</a>
+      {% endif %}
+      {% if "blog/_index.md" in section.subsections %}
+        <a class="btn btn--secondary" href="{{ get_url(path='blog/') }}">Read the blog</a>
+      {% endif %}
+    </div>
+  </section>
+
+  {% if "projects/_index.md" in section.subsections %}
+    {% set projects_section = get_section(path="projects/_index.md", metadata_only=false) %}
+    {% set featured_limit = config.extra.featured_projects_limit | default(value=4) %}
+    {% if projects_section.pages | length > 0 %}
+      <section class="home-section">
+        <div class="section-heading">
+          <h2>Featured Projects</h2>
+          <a href="{{ projects_section.permalink }}">All projects →</a>
+        </div>
+        <div class="project-grid">
+          {% set shown_projects = 0 %}
+          {% for project in projects_section.pages %}
+            {% if project.extra.featured is defined and project.extra.featured and shown_projects < featured_limit %}
+              {{ <project_card page={project} /> }}
+              {% set shown_projects = shown_projects + 1 %}
+            {% endif %}
+          {% endfor %}
+          {% if shown_projects == 0 %}
+            {% for project in projects_section.pages %}
+              {% if loop.index <= featured_limit %}
+                {{ <project_card page={project} /> }}
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        </div>
+      </section>
+    {% endif %}
+  {% endif %}
+
+  {% if "blog/_index.md" in section.subsections %}
+    {% set blog_section = get_section(path="blog/_index.md", metadata_only=false) %}
+    {% set posts_limit = config.extra.recent_posts_limit | default(value=5) %}
+    {% if blog_section.pages | length > 0 %}
+      <section class="home-section">
+        <div class="section-heading">
+          <h2>Recent Posts</h2>
+          <a href="{{ blog_section.permalink }}">All posts →</a>
+        </div>
+        <div class="post-list">
+          {% for post in blog_section.pages %}
+            {% if loop.index <= posts_limit %}
+              {{ <post_card page={post} /> }}
+            {% endif %}
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock content %}

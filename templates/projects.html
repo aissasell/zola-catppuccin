@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+  <header class="page-header">
+    <h1 class="page-header__title">{{ section.title }}</h1>
+    {% if section.description %}
+      <p class="page-header__description">{{ section.description }}</p>
+    {% endif %}
+  </header>
+
+  {% if section.content %}
+    <div class="prose" style="margin-bottom: 2rem; max-width: var(--container-prose);">
+      {{ section.content | safe }}
+    </div>
+  {% endif %}
+
+  {% if section.pages | length > 0 %}
+    <div class="project-grid">
+      {% for project in section.pages %}
+        {{ <project_card page={project} /> }}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty-state">No projects added yet.</p>
+  {% endif %}
+</div>
+{% endblock content %}

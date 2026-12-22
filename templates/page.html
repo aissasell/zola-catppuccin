@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="container container--prose">
+  <header class="page-header">
+    <h1 class="page-header__title">{{ page.title }}</h1>
+    {% if page.description %}
+      <p class="page-header__description">{{ page.description }}</p>
+    {% endif %}
+
+    {% if page.date or page.reading_time or (page.taxonomies.tags is defined and page.taxonomies.tags | length > 0) %}
+      <div class="meta-row">
+        {% if page.date %}
+          <time datetime="{{ page.date }}">{{ page.date | date(format="%B %d, %Y") }}</time>
+        {% endif %}
+        {% if page.updated %}
+          <span>· Updated <time datetime="{{ page.updated }}">{{ page.updated | date(format="%B %d, %Y") }}</time></span>
+        {% endif %}
+        {% if page.reading_time %}
+          <span>· {{ page.reading_time }} min read</span>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if page.taxonomies.tags is defined and page.taxonomies.tags | length > 0 %}
+      <ul class="pill-list" style="margin-top: 0.85rem;" aria-label="Tags">
+        {% for tag in page.taxonomies.tags %}
+          <li>
+            <a class="pill pill--tag" href="{{ get_taxonomy_url(kind='tags', term=tag) }}">#{{ tag }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% set has_project_meta = (page.extra.status is defined and page.extra.status) or (page.extra.stack is defined and page.extra.stack | length > 0) or (page.extra.repo is defined and page.extra.repo) or (page.extra.demo is defined and page.extra.demo) %}
+    {% if has_project_meta %}
+      <div class="project-meta-panel">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
+          {% if page.extra.status is defined and page.extra.status %}
+            <span class="status-badge">{{ page.extra.status }}</span>
+          {% endif %}
+          {% if page.extra.stack is defined and page.extra.stack | length > 0 %}
+            <ul class="pill-list" aria-label="Tech stack">
+              {% for tech in page.extra.stack %}
+                <li class="pill">{{ tech }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+        <div class="project-meta-panel__links">
+          {% if page.extra.repo is defined and page.extra.repo %}
+            <a class="btn btn--secondary" href="{{ page.extra.repo }}" rel="noopener noreferrer">Repository</a>
+          {% endif %}
+          {% if page.extra.demo is defined and page.extra.demo %}
+            <a class="btn btn--primary" href="{{ page.extra.demo }}" rel="noopener noreferrer">Live demo</a>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+  </header>
+
+  {% if page.toc and page.toc | length > 1 %}
+    <details class="toc">
+      <summary>Table of contents</summary>
+      <ul>
+        {% for h1 in page.toc %}
+          <li>
+            <a href="{{ h1.permalink | safe }}">{{ h1.title }}</a>
+            {% if h1.children %}
+              <ul>
+                {% for h2 in h1.children %}
+                  <li><a href="{{ h2.permalink | safe }}">{{ h2.title }}</a></li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endif %}
+
+  <div class="prose">
+    {{ page.content | safe }}
+  </div>
+
+  {% if page.lower or page.higher %}
+    <nav class="post-nav" aria-label="Post navigation">
+      {% if page.higher %}
+        <a class="post-nav__link" href="{{ page.higher.permalink }}">
+          <span class="post-nav__label">← Previous</span>
+          <span class="post-nav__title">{{ page.higher.title }}</span>
+        </a>
+      {% endif %}
+      {% if page.lower %}
+        <a class="post-nav__link post-nav__link--next" href="{{ page.lower.permalink }}">
+          <span class="post-nav__label">Next →</span>
+          <span class="post-nav__title">{{ page.lower.title }}</span>
+        </a>
+      {% endif %}
+    </nav>
+  {% endif %}
+</article>
+{% endblock content %}

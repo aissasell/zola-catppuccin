@@ -1,0 +1,179 @@
+// Official Catppuccin Latte (light) & Mocha (dark) palette tokens
+:root {
+  // Catppuccin Latte
+  --ctp-latte-base: #eff1f5;
+  --ctp-latte-mantle: #e6e9ef;
+  --ctp-latte-crust: #dce0e8;
+  --ctp-latte-text: #4c4f69;
+  --ctp-latte-subtext1: #5c5f87;
+  --ctp-latte-subtext0: #6c6f85;
+  --ctp-latte-surface2: #acb0be;
+  --ctp-latte-surface1: #bcc0cc;
+  --ctp-latte-surface0: #ccd0da;
+  --ctp-latte-overlay2: #9ca0b0;
+  --ctp-latte-overlay1: #8c8fa1;
+  --ctp-latte-overlay0: #7c7f93;
+  --ctp-latte-mauve: #8839ef;
+  --ctp-latte-blue: #1e66f5;
+  --ctp-latte-lavender: #7287fd;
+  --ctp-latte-peach: #fe640b;
+  --ctp-latte-green: #40a02b;
+  --ctp-latte-red: #d20f39;
+  --ctp-latte-yellow: #df8e1d;
+  --ctp-latte-teal: #179299;
+  --ctp-latte-sky: #04a5e5;
+
+  // Catppuccin Mocha
+  --ctp-mocha-base: #1e1e2e;
+  --ctp-mocha-mantle: #181825;
+  --ctp-mocha-crust: #11111b;
+  --ctp-mocha-text: #cdd6f4;
+  --ctp-mocha-subtext1: #bac2de;
+  --ctp-mocha-subtext0: #a6adc8;
+  --ctp-mocha-surface2: #585b70;
+  --ctp-mocha-surface1: #45475a;
+  --ctp-mocha-surface0: #313244;
+  --ctp-mocha-overlay2: #9399b2;
+  --ctp-mocha-overlay1: #7f849c;
+  --ctp-mocha-overlay0: #6c7086;
+  --ctp-mocha-mauve: #cba6f7;
+  --ctp-mocha-blue: #89b4fa;
+  --ctp-mocha-lavender: #b4befe;
+  --ctp-mocha-peach: #fab387;
+  --ctp-mocha-green: #a6e3a1;
+  --ctp-mocha-red: #f38ba8;
+  --ctp-mocha-yellow: #f9e2af;
+  --ctp-mocha-teal: #94e2d5;
+  --ctp-mocha-sky: #89dceb;
+
+  // Default: follow OS preference
+  color-scheme: light dark;
+
+  // Fallback semantic tokens (Latte) for browsers without light-dark()
+  --bg-base: var(--ctp-latte-base);
+  --bg-mantle: var(--ctp-latte-mantle);
+  --bg-crust: var(--ctp-latte-crust);
+  --surface-0: var(--ctp-latte-surface0);
+  --surface-1: var(--ctp-latte-surface1);
+  --surface-2: var(--ctp-latte-surface2);
+  --overlay-0: var(--ctp-latte-overlay0);
+  --overlay-1: var(--ctp-latte-overlay1);
+  --overlay-2: var(--ctp-latte-overlay2);
+  --text: var(--ctp-latte-text);
+  --subtext-1: var(--ctp-latte-subtext1);
+  --subtext-0: var(--ctp-latte-subtext0);
+  --accent: var(--ctp-latte-mauve);
+  --accent-hover: var(--ctp-latte-lavender);
+  --link: var(--ctp-latte-blue);
+  --green: var(--ctp-latte-green);
+  --peach: var(--ctp-latte-peach);
+  --red: var(--ctp-latte-red);
+  --yellow: var(--ctp-latte-yellow);
+  --teal: var(--ctp-latte-teal);
+  --sky: var(--ctp-latte-sky);
+  --border: var(--ctp-latte-surface0);
+  --border-strong: var(--ctp-latte-surface1);
+  --mark-bg: color-mix(in srgb, var(--yellow) 35%, transparent);
+
+  // Typography
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", "Fira Code", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  // Layout & spacing
+  --container-wide: 72rem;
+  --container-prose: 46rem;
+  --header-height: 4rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-pill: 9999px;
+
+  // Native UI adaptation
+  accent-color: var(--accent);
+  scrollbar-color: var(--surface-2) var(--bg-mantle);
+}
+
+// Fallback dark values when light-dark() is unsupported
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-base: var(--ctp-mocha-base);
+    --bg-mantle: var(--ctp-mocha-mantle);
+    --bg-crust: var(--ctp-mocha-crust);
+    --surface-0: var(--ctp-mocha-surface0);
+    --surface-1: var(--ctp-mocha-surface1);
+    --surface-2: var(--ctp-mocha-surface2);
+    --overlay-0: var(--ctp-mocha-overlay0);
+    --overlay-1: var(--ctp-mocha-overlay1);
+    --overlay-2: var(--ctp-mocha-overlay2);
+    --text: var(--ctp-mocha-text);
+    --subtext-1: var(--ctp-mocha-subtext1);
+    --subtext-0: var(--ctp-mocha-subtext0);
+    --accent: var(--ctp-mocha-mauve);
+    --accent-hover: var(--ctp-mocha-lavender);
+    --link: var(--ctp-mocha-blue);
+    --green: var(--ctp-mocha-green);
+    --peach: var(--ctp-mocha-peach);
+    --red: var(--ctp-mocha-red);
+    --yellow: var(--ctp-mocha-yellow);
+    --teal: var(--ctp-mocha-teal);
+    --sky: var(--ctp-mocha-sky);
+    --border: var(--ctp-mocha-surface0);
+    --border-strong: var(--ctp-mocha-surface1);
+  }
+}
+
+// Modern dynamic tokens using light-dark()
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-base: light-dark(var(--ctp-latte-base), var(--ctp-mocha-base));
+    --bg-mantle: light-dark(var(--ctp-latte-mantle), var(--ctp-mocha-mantle));
+    --bg-crust: light-dark(var(--ctp-latte-crust), var(--ctp-mocha-crust));
+    --surface-0: light-dark(var(--ctp-latte-surface0), var(--ctp-mocha-surface0));
+    --surface-1: light-dark(var(--ctp-latte-surface1), var(--ctp-mocha-surface1));
+    --surface-2: light-dark(var(--ctp-latte-surface2), var(--ctp-mocha-surface2));
+    --overlay-0: light-dark(var(--ctp-latte-overlay0), var(--ctp-mocha-overlay0));
+    --overlay-1: light-dark(var(--ctp-latte-overlay1), var(--ctp-mocha-overlay1));
+    --overlay-2: light-dark(var(--ctp-latte-overlay2), var(--ctp-mocha-overlay2));
+    --text: light-dark(var(--ctp-latte-text), var(--ctp-mocha-text));
+    --subtext-1: light-dark(var(--ctp-latte-subtext1), var(--ctp-mocha-subtext1));
+    --subtext-0: light-dark(var(--ctp-latte-subtext0), var(--ctp-mocha-subtext0));
+    --accent: light-dark(var(--ctp-latte-mauve), var(--ctp-mocha-mauve));
+    --accent-hover: light-dark(var(--ctp-latte-lavender), var(--ctp-mocha-lavender));
+    --link: light-dark(var(--ctp-latte-blue), var(--ctp-mocha-blue));
+    --green: light-dark(var(--ctp-latte-green), var(--ctp-mocha-green));
+    --peach: light-dark(var(--ctp-latte-peach), var(--ctp-mocha-peach));
+    --red: light-dark(var(--ctp-latte-red), var(--ctp-mocha-red));
+    --yellow: light-dark(var(--ctp-latte-yellow), var(--ctp-mocha-yellow));
+    --teal: light-dark(var(--ctp-latte-teal), var(--ctp-mocha-teal));
+    --sky: light-dark(var(--ctp-latte-sky), var(--ctp-mocha-sky));
+    --border: light-dark(var(--ctp-latte-surface0), var(--ctp-mocha-surface0));
+    --border-strong: light-dark(var(--ctp-latte-surface1), var(--ctp-mocha-surface1));
+  }
+}
+
+// Map <meta name="color-scheme"> override back to CSS color-scheme
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+// Legacy WebKit scrollbar fallback (never animate scrollbar-color)
+@supports not (scrollbar-color: auto) {
+  :root::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  :root::-webkit-scrollbar-track {
+    background: var(--bg-mantle);
+  }
+
+  :root::-webkit-scrollbar-thumb {
+    background: var(--surface-2);
+    border: 3px solid var(--bg-mantle);
+    border-radius: 9999px;
+  }
+}

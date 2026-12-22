@@ -1,0 +1,75 @@
+{% component post_card(page) %}
+<article class="post-card">
+  <div class="post-card__meta">
+    {% if page.date %}
+      <time datetime="{{ page.date }}">{{ page.date | date(format="%B %d, %Y") }}</time>
+    {% endif %}
+    {% if page.reading_time %}
+      <span>· {{ page.reading_time }} min read</span>
+    {% endif %}
+  </div>
+  <h3 class="post-card__title">
+    <a href="{{ page.permalink }}">{{ page.title }}</a>
+  </h3>
+  {% if page.description %}
+    <p class="post-card__description">{{ page.description }}</p>
+  {% elif page.summary %}
+    <p class="post-card__description">{{ page.summary | striptags | truncate(length=180) }}</p>
+  {% endif %}
+  {% if page.taxonomies.tags is defined and page.taxonomies.tags | length > 0 %}
+    <ul class="pill-list" aria-label="Tags">
+      {% for tag in page.taxonomies.tags %}
+        <li>
+          <a class="pill pill--tag" href="{{ get_taxonomy_url(kind='tags', term=tag) }}">#{{ tag }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</article>
+{% endcomponent %}
+
+{% component project_card(page) %}
+<article class="project-card">
+  <div class="project-card__top">
+    <h3 class="project-card__title">
+      <a href="{{ page.permalink }}">{{ page.title }}</a>
+    </h3>
+    {% if page.extra.status is defined and page.extra.status %}
+      <span class="status-badge">{{ page.extra.status }}</span>
+    {% endif %}
+  </div>
+  {% if page.description %}
+    <p class="project-card__description">{{ page.description }}</p>
+  {% endif %}
+  {% if page.extra.stack is defined and page.extra.stack | length > 0 %}
+    <ul class="pill-list" aria-label="Tech stack">
+      {% for tech in page.extra.stack %}
+        <li class="pill">{{ tech }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  {% if (page.extra.repo is defined and page.extra.repo) or (page.extra.demo is defined and page.extra.demo) %}
+    <div class="project-card__links">
+      {% if page.extra.repo is defined and page.extra.repo %}
+        <a href="{{ page.extra.repo }}" rel="noopener noreferrer">Repository →</a>
+      {% endif %}
+      {% if page.extra.demo is defined and page.extra.demo %}
+        <a href="{{ page.extra.demo }}" rel="noopener noreferrer">Live demo →</a>
+      {% endif %}
+    </div>
+  {% endif %}
+</article>
+{% endcomponent %}
+
+{% component callout(type="note", title="") %}
+{% set heading = title %}
+{% if not heading %}
+  {% set heading = type | capitalize %}
+{% endif %}
+<aside class="callout callout--{{ type }}">
+  <p class="callout__title">{{ heading | escape }}</p>
+  <div class="callout__body">
+    {{ body | markdown | safe }}
+  </div>
+</aside>
+{% endcomponent %}

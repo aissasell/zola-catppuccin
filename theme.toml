@@ -1,0 +1,25 @@
+name = "zola-catppuccin"
+description = "A clean Catppuccin Latte & Mocha portfolio and blog theme for Zola"
+license = "MIT"
+homepage = "https://github.com/YOUR_USERNAME/zola-catppuccin"
+min_version = "0.23.0"
+
+[author]
+name = "YOUR_NAME"
+homepage = "https://github.com/YOUR_USERNAME"
+
+[extra]
+tagline = "Developer, writer, and builder of small reliable tools."
+recent_posts_limit = 5
+featured_projects_limit = 4
+footer_text = "Built with Zola & zola-catppuccin."
+
+nav = [
+  { name = "Home", url = "/" },
+  { name = "Projects", url = "/projects/" },
+  { name = "Blog", url = "/blog/" },
+  { name = "About", url = "/about/" },
+  { name = "Tags", url = "/tags/" },
+]
+
+social = []

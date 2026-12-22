@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container not-found">
+  <p class="not-found__code">404</p>
+  <h1 class="not-found__title">Page not found</h1>
+  <p class="not-found__text">The page you are looking for doesn't exist or has been moved.</p>
+  <div class="not-found__actions">
+    <a class="btn btn--primary" href="{{ get_url(path='/') }}">Back to home</a>
+    {% if config.build_search_index %}
+      <button type="button" class="btn btn--secondary" data-search-open aria-haspopup="dialog" aria-controls="search-dialog">Search the site</button>
+    {% endif %}
+  </div>
+</div>
+{% endblock content %}

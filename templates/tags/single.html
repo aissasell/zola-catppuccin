@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container container--prose">
+  <header class="page-header">
+    <h1 class="page-header__title">#{{ term.name }}</h1>
+    <p class="page-header__description">
+      {{ term.pages | length }} {{ term.pages | length | pluralize(singular="entry", plural="entries") }} tagged with <strong>{{ term.name }}</strong>.
+    </p>
+    <div class="meta-row">
+      <a href="{{ get_url(path='tags/') }}">← All tags</a>
+    </div>
+  </header>
+
+  <div class="post-list">
+    {% for post in term.pages %}
+      {{ <post_card page={post} /> }}
+    {% endfor %}
+  </div>
+</div>
+{% endblock content %}

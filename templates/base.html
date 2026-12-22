@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="{{ lang | default(value=config.default_language | default(value='en')) }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+  try {
+    document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+  } catch {}
+  </script>
+
+  {% set page_title = config.title %}
+  {% if page is defined and page.title %}
+    {% set page_title = page.title ~ " | " ~ config.title %}
+  {% elif section is defined and section.title and section.relative_path != "_index.md" %}
+    {% set page_title = section.title ~ " | " ~ config.title %}
+  {% elif term is defined and term.name %}
+    {% set page_title = "#" ~ term.name ~ " | " ~ config.title %}
+  {% elif taxonomy is defined and taxonomy.name %}
+    {% set page_title = taxonomy.name | capitalize ~ " | " ~ config.title %}
+  {% endif %}
+  <title>{{ page_title }}</title>
+
+  {% set meta_desc = config.description | default(value="") %}
+  {% if page is defined and page.description %}
+    {% set meta_desc = page.description %}
+  {% elif section is defined and section.description %}
+    {% set meta_desc = section.description %}
+  {% endif %}
+  {% if meta_desc %}
+    <meta name="description" content="{{ meta_desc }}">
+  {% endif %}
+
+  <link rel="stylesheet" href="{{ get_url(path='main.css', cachebust=true) }}">
+
+  {% if config.generate_feeds and config.feed_filenames %}
+    {% for feed in config.feed_filenames %}
+      {% set feed_type = "application/atom+xml" %}
+      {% if "rss" in feed %}
+        {% set feed_type = "application/rss+xml" %}
+      {% endif %}
+      <link rel="alternate" type="{{ feed_type }}" title="{{ config.title }} Feed" href="{{ get_url(path=feed) }}">
+    {% endfor %}
+  {% endif %}
+
+  {% block head %}{% endblock head %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="{{ get_url(path='/') }}">
+        <span class="site-brand__dot" aria-hidden="true"></span>
+        <span>{{ config.title }}</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        {% if config.extra.nav %}
+          <ul class="site-nav__list">
+            {% for item in config.extra.nav %}
+              {% set target_url = get_url(path=item.url) %}
+              {% set is_active = false %}
+              {% if current_url is defined %}
+                {% if item.url == "/" %}
+                  {% if current_url == target_url %}
+                    {% set is_active = true %}
+                  {% endif %}
+                {% elif current_url is starting_with(pat=target_url) %}
+                  {% set is_active = true %}
+                {% endif %}
+              {% endif %}
+              <li>
+                <a
+                  class="site-nav__link{% if is_active %} site-nav__link--active{% endif %}"
+                  href="{{ target_url }}"
+                  {% if is_active %}aria-current="page"{% endif %}
+                >{{ item.name }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </nav>
+
+      <div class="header-actions">
+        {% if config.build_search_index %}
+          <button
+            type="button"
+            class="icon-btn search-trigger"
+            data-search-open
+            aria-label="Open search"
+            aria-haspopup="dialog"
+            aria-controls="search-dialog"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <span class="search-trigger__label">Search</span>
+            <kbd class="search-trigger__kbd" aria-hidden="true">⌘K</kbd>
+          </button>
+        {% endif %}
+
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle>
+          <svg class="theme-toggle__icon theme-toggle__icon--dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <span class="sr-only theme-toggle__label--dark">Switch to dark theme</span>
+          <span class="sr-only theme-toggle__label--light">Switch to light theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    {% block content %}{% endblock content %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__meta">
+        © {{ now() | date(format="%Y") }} {{ config.extra.author | default(value=config.title) }} · {{ config.extra.footer_text | default(value="Built with Zola & zola-catppuccin.") }}
+      </p>
+      <ul class="site-footer__links">
+        {% if config.extra.social %}
+          {% for link in config.extra.social %}
+            <li>
+              <a href="{{ link.url }}"{% if link.url is starting_with(pat="http") %} rel="me noopener noreferrer"{% endif %}>{{ link.name }}</a>
+            </li>
+          {% endfor %}
+        {% endif %}
+        {% if config.generate_feeds and config.feed_filenames %}
+          <li><a href="{{ get_url(path=config.feed_filenames[0]) }}">Feed</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </footer>
+
+  {% if config.build_search_index %}
+    {% set search_lang = lang | default(value=config.default_language | default(value="en")) %}
+    <dialog
+      id="search-dialog"
+      class="search-dialog"
+      closedby="any"
+      aria-labelledby="search-dialog-title"
+      data-search-index="{{ get_url(path='search_index.' ~ search_lang ~ '.json') }}"
+    >
+      <div class="search-dialog__header">
+        <h1 id="search-dialog-title" class="search-dialog__title">Search</h1>
+        <form method="dialog" class="search-dialog__close-form">
+          <button type="submit" class="search-dialog__close" aria-label="Close search">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <div class="search-dialog__form">
+        <input
+          type="search"
+          id="search-input"
+          class="search-dialog__input"
+          placeholder="Search posts, projects, and pages…"
+          aria-label="Search site content"
+          autocomplete="off"
+          autofocus
+        >
+      </div>
+
+      <div id="search-results" class="search-dialog__results" aria-live="polite">
+        <p class="search-dialog__status">Type to search the site.</p>
+      </div>
+
+      <div class="search-dialog__footer" aria-hidden="true">
+        <span class="search-dialog__hint"><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span class="search-dialog__hint"><kbd>↵</kbd> Open</span>
+        <span class="search-dialog__hint"><kbd>Esc</kbd> Close</span>
+      </div>
+    </dialog>
+  {% endif %}
+
+  <script defer src="{{ get_url(path='js/theme-toggle.js', cachebust=true) }}"></script>
+  {% if config.build_search_index %}
+    <script defer src="{{ get_url(path='js/search.js', cachebust=true) }}"></script>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container container--prose">
+  <header class="page-header">
+    <h1 class="page-header__title">Tags</h1>
+    <p class="page-header__description">Browse posts by topic.</p>
+  </header>
+
+  {% if terms | length > 0 %}
+    <ul class="tag-cloud">
+      {% for term in terms %}
+        <li>
+          <a class="pill pill--tag" href="{{ term.permalink }}">
+            <span>#{{ term.name }}</span>
+            <span class="pill__count">({{ term.pages | length }})</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty-state">No tags yet.</p>
+  {% endif %}
+</div>
+{% endblock content %}
