@@ -48,13 +48,16 @@
       {% endfor %}
     </ul>
   {% endif %}
-  {% if (page.extra.repo is defined and page.extra.repo) or (page.extra.demo is defined and page.extra.demo) %}
+  {% if (page.extra.repo is defined and page.extra.repo) or (page.extra.demo is defined and page.extra.demo) or (page.extra.docs is defined and page.extra.docs) %}
     <div class="project-card__links">
       {% if page.extra.repo is defined and page.extra.repo %}
         <a href="{{ page.extra.repo }}" rel="noopener noreferrer">Repository →</a>
       {% endif %}
       {% if page.extra.demo is defined and page.extra.demo %}
         <a href="{{ page.extra.demo }}" rel="noopener noreferrer">Live demo →</a>
+      {% endif %}
+      {% if page.extra.docs is defined and page.extra.docs %}
+        <a href="{{ page.extra.docs }}" rel="noopener noreferrer">Docs →</a>
       {% endif %}
     </div>
   {% endif %}

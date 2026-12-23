@@ -32,7 +32,7 @@
       </ul>
     {% endif %}
 
-    {% set has_project_meta = (page.extra.status is defined and page.extra.status) or (page.extra.stack is defined and page.extra.stack | length > 0) or (page.extra.repo is defined and page.extra.repo) or (page.extra.demo is defined and page.extra.demo) %}
+    {% set has_project_meta = (page.extra.status is defined and page.extra.status) or (page.extra.stack is defined and page.extra.stack | length > 0) or (page.extra.repo is defined and page.extra.repo) or (page.extra.demo is defined and page.extra.demo) or (page.extra.docs is defined and page.extra.docs) %}
     {% if has_project_meta %}
       <div class="project-meta-panel">
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
@@ -53,6 +53,9 @@
           {% endif %}
           {% if page.extra.demo is defined and page.extra.demo %}
             <a class="btn btn--primary" href="{{ page.extra.demo }}" rel="noopener noreferrer">Live demo</a>
+          {% endif %}
+          {% if page.extra.docs is defined and page.extra.docs %}
+            <a class="btn btn--primary" href="{{ page.extra.docs }}" rel="noopener noreferrer">Docs</a>
           {% endif %}
         </div>
       </div>

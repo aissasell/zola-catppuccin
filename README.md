@@ -69,7 +69,7 @@ social = [
 
 - `content/_index.md` — Homepage hero title and intro
 - `content/projects/_index.md` — Set `template = "projects.html"` and `page_template = "page.html"`
-  - Project front matter supports `extra.featured`, `extra.status`, `extra.stack`, `extra.repo`, `extra.demo`
+  - Project front matter supports `extra.featured`, `extra.status`, `extra.stack`, `extra.repo`, `extra.demo`, `extra.docs`
 - `content/blog/_index.md` — Blog section (`sort_by = "date"`, `paginate_by = 10`, `generate_feeds = true`)
 - `content/about.md` — Standalone About page
 
