@@ -1,0 +1,264 @@
+{% set site_url = get_url(path="/") %}
+{% set author_name = config.extra.author | default(value=config.title) %}
+{% set og_locale = config.extra.og_locale | default(value="en_US") %}
+{% set twitter_handle = config.extra.twitter_handle | default(value="") %}
+{% set job_title = config.extra.job_title | default(value="") %}
+
+{# Compute page title #}
+{% set page_title = config.title %}
+{% if page is defined %}
+  {% if page.extra.seo_title is defined and page.extra.seo_title %}
+    {% set page_title = page.extra.seo_title %}
+  {% elif page.title %}
+    {% set page_title = page.title ~ " | " ~ config.title %}
+  {% endif %}
+{% elif section is defined %}
+  {% if section.relative_path == "_index.md" %}
+    {% if config.extra.seo_title is defined and config.extra.seo_title %}
+      {% set page_title = config.extra.seo_title %}
+    {% elif section.title and section.title != config.title %}
+      {% set page_title = section.title ~ " | " ~ config.title %}
+    {% endif %}
+  {% elif section.title %}
+    {% if paginator is defined and paginator.current_index > 1 %}
+      {% set page_title = section.title ~ " — Page " ~ paginator.current_index ~ " | " ~ config.title %}
+    {% else %}
+      {% set page_title = section.title ~ " | " ~ config.title %}
+    {% endif %}
+  {% endif %}
+{% elif term is defined and term.name %}
+  {% set page_title = "#" ~ term.name ~ " — Posts & Projects | " ~ config.title %}
+{% elif taxonomy is defined and taxonomy.name %}
+  {% set page_title = taxonomy.name | capitalize ~ " | " ~ config.title %}
+{% endif %}
+
+{# Compute meta description #}
+{% set meta_desc = config.description | default(value="") %}
+{% if page is defined and page.description %}
+  {% set meta_desc = page.description %}
+{% elif section is defined and section.description %}
+  {% set meta_desc = section.description %}
+{% elif term is defined and term.name %}
+  {% set meta_desc = "Posts and projects tagged #" ~ term.name ~ " on " ~ config.title ~ "." %}
+{% elif taxonomy is defined and taxonomy.name %}
+  {% set meta_desc = "Browse all " ~ taxonomy.name ~ " on " ~ config.title ~ "." %}
+{% endif %}
+
+{# Resolve Open Graph image #}
+{% set og_image = "" %}
+{% if page is defined and page.extra.image is defined and page.extra.image %}
+  {% if page.extra.image is starting_with(pat="http") %}
+    {% set og_image = page.extra.image %}
+  {% elif page.extra.image is starting_with(pat="/") %}
+    {% set og_image = get_url(path=page.extra.image) %}
+  {% else %}
+    {% set og_image = page.permalink ~ page.extra.image %}
+  {% endif %}
+{% elif config.extra.og_image is defined and config.extra.og_image %}
+  {% if config.extra.og_image is starting_with(pat="http") %}
+    {% set og_image = config.extra.og_image %}
+  {% else %}
+    {% set og_image = get_url(path=config.extra.og_image) %}
+  {% endif %}
+{% endif %}
+
+{# Open Graph type #}
+{% set og_type = "website" %}
+{% if page is defined and page.date %}
+  {% set og_type = "article" %}
+{% endif %}
+
+<title>{{ page_title }}</title>
+{% if meta_desc %}
+<meta name="description" content="{{ meta_desc }}">
+{% endif %}
+<link rel="icon" type="image/svg+xml" href="{{ get_url(path='favicon.svg') }}">
+{% if current_url is defined %}
+<link rel="canonical" href="{{ current_url }}">
+{% endif %}
+
+<meta property="og:site_name" content="{{ config.title }}">
+<meta property="og:locale" content="{{ og_locale }}">
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:title" content="{{ page_title }}">
+{% if meta_desc %}
+<meta property="og:description" content="{{ meta_desc }}">
+{% endif %}
+{% if current_url is defined %}
+<meta property="og:url" content="{{ current_url }}">
+{% endif %}
+{% if og_image %}
+<meta property="og:image" content="{{ og_image }}">
+{% endif %}
+{% if og_type == "article" %}
+<meta property="article:published_time" content="{{ page.date }}">
+  {% if page.updated %}
+<meta property="article:modified_time" content="{{ page.updated }}">
+  {% endif %}
+  {% if author_name %}
+<meta property="article:author" content="{{ author_name }}">
+  {% endif %}
+  {% if page.taxonomies.tags is defined %}
+    {% for tag in page.taxonomies.tags %}
+<meta property="article:tag" content="{{ tag }}">
+    {% endfor %}
+  {% endif %}
+{% endif %}
+
+<meta name="twitter:card" content="{% if og_image %}summary_large_image{% else %}summary{% endif %}">
+<meta name="twitter:title" content="{{ page_title }}">
+{% if meta_desc %}
+<meta name="twitter:description" content="{{ meta_desc }}">
+{% endif %}
+{% if og_image %}
+<meta name="twitter:image" content="{{ og_image }}">
+{% endif %}
+{% if twitter_handle %}
+<meta name="twitter:creator" content="{{ twitter_handle }}">
+{% endif %}
+
+{# Structured data (JSON-LD) — omitted on 404 (no current_url) #}
+{% if current_url is defined %}
+{% set lang_code = lang | default(value=config.default_language | default(value="en")) %}
+{% set person_id = site_url ~ "/#person" %}
+{% set website_id = site_url ~ "/#website" %}
+{% set is_home = (section is defined and section.relative_path == "_index.md") %}
+{% set is_project = (page is defined and ((page.extra.repo is defined and page.extra.repo) or (page.ancestors is defined and "projects/_index.md" in page.ancestors))) %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+{% if is_home %}
+    {
+      "@type": "WebSite",
+      "@id": {{ website_id | json_encode | replace(from="<", to="\\u003c") | safe }},
+      "url": {{ site_url | json_encode | replace(from="<", to="\\u003c") | safe }},
+      "name": {{ config.title | json_encode | replace(from="<", to="\\u003c") | safe }},
+      "description": {{ meta_desc | json_encode | replace(from="<", to="\\u003c") | safe }},
+      "inLanguage": {{ lang_code | json_encode | replace(from="<", to="\\u003c") | safe }},
+      "author": { "@id": {{ person_id | json_encode | replace(from="<", to="\\u003c") | safe }} }
+    },
+    {
+      "@type": "Person",
+      "@id": {{ person_id | json_encode | replace(from="<", to="\\u003c") | safe }},
+      "name": {{ author_name | json_encode | replace(from="<", to="\\u003c") | safe }},
+      "url": {{ site_url | json_encode | replace(from="<", to="\\u003c") | safe }},
+      "description": {{ meta_desc | json_encode | replace(from="<", to="\\u003c") | safe }}{% if job_title %},
+      "jobTitle": {{ job_title | json_encode | replace(from="<", to="\\u003c") | safe }}{% endif %}{% if config.extra.social %}{% set_global has_same_as = false %}{% for link in config.extra.social %}{% if link.url is starting_with(pat="http") %}{% if not has_same_as %},
+      "sameAs": [{% else %}, {% endif %}{{ link.url | json_encode | replace(from="<", to="\\u003c") | safe }}{% set_global has_same_as = true %}{% endif %}{% endfor %}{% if has_same_as %}]{% endif %}{% endif %}
+    }
+{% elif page is defined and page.date %}
+    {
+      "@type": "BlogPosting",
+      "headline": {{ page.title | json_encode | replace(from="<", to="\\u003c") | safe }},
+      "description": {{ meta_desc | json_encode | replace(from="<", to="\\u003c") | safe }},
+      "url": {{ current_url | json_encode | replace(from="<", to="\\u003c") | safe }},
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": {{ current_url | json_encode | replace(from="<", to="\\u003c") | safe }}
+      },
+      "datePublished": {{ page.date | json_encode | replace(from="<", to="\\u003c") | safe }}{% if page.updated %},
+      "dateModified": {{ page.updated | json_encode | replace(from="<", to="\\u003c") | safe }}{% endif %},
+      "inLanguage": {{ lang_code | json_encode | replace(from="<", to="\\u003c") | safe }},
+      "author": {
+        "@type": "Person",
+        "name": {{ author_name | json_encode | replace(from="<", to="\\u003c") | safe }},
+        "url": {{ get_url(path="about/") | json_encode | replace(from="<", to="\\u003c") | safe }}
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": {{ author_name | json_encode | replace(from="<", to="\\u003c") | safe }},
+        "url": {{ site_url | json_encode | replace(from="<", to="\\u003c") | safe }}
+      }{% if og_image %},
+      "image": {{ og_image | json_encode | replace(from="<", to="\\u003c") | safe }}{% endif %}{% if page.taxonomies.tags is defined and page.taxonomies.tags | length > 0 %},
+      "keywords": {{ page.taxonomies.tags | join(sep=", ") | json_encode | replace(from="<", to="\\u003c") | safe }}{% endif %}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ site_url | json_encode | replace(from="<", to="\\u003c") | safe }} },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": {{ get_url(path="blog/") | json_encode | replace(from="<", to="\\u003c") | safe }} },
+        { "@type": "ListItem", "position": 3, "name": {{ page.title | json_encode | replace(from="<", to="\\u003c") | safe }}, "item": {{ current_url | json_encode | replace(from="<", to="\\u003c") | safe }} }
+      ]
+    }
+{% elif is_project %}
+    {
+      "@type": "SoftwareSourceCode",
+      "name": {{ page.title | json_encode | replace(from="<", to="\\u003c") | safe }},
+      "description": {{ meta_desc | json_encode | replace(from="<", to="\\u003c") | safe }},
+      "url": {{ current_url | json_encode | replace(from="<", to="\\u003c") | safe }}{% if page.extra.repo is defined and page.extra.repo %},
+      "codeRepository": {{ page.extra.repo | json_encode | replace(from="<", to="\\u003c") | safe }}{% endif %}{% if page.extra.stack is defined and page.extra.stack | length > 0 %},
+      "programmingLanguage": {{ page.extra.stack | json_encode | replace(from="<", to="\\u003c") | safe }}{% endif %}{% if og_image %},
+      "image": {{ og_image | json_encode | replace(from="<", to="\\u003c") | safe }}{% endif %},
+      "author": {
+        "@type": "Person",
+        "name": {{ author_name | json_encode | replace(from="<", to="\\u003c") | safe }},
+        "url": {{ site_url | json_encode | replace(from="<", to="\\u003c") | safe }}
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ site_url | json_encode | replace(from="<", to="\\u003c") | safe }} },
+        { "@type": "ListItem", "position": 2, "name": "Projects", "item": {{ get_url(path="projects/") | json_encode | replace(from="<", to="\\u003c") | safe }} },
+        { "@type": "ListItem", "position": 3, "name": {{ page.title | json_encode | replace(from="<", to="\\u003c") | safe }}, "item": {{ current_url | json_encode | replace(from="<", to="\\u003c") | safe }} }
+      ]
+    }
+{% elif page is defined %}
+    {
+      "@type": "{% if page.slug == 'about' %}ProfilePage{% else %}WebPage{% endif %}",
+      "name": {{ page.title | json_encode | replace(from="<", to="\\u003c") | safe }},
+      "description": {{ meta_desc | json_encode | replace(from="<", to="\\u003c") | safe }},
+      "url": {{ current_url | json_encode | replace(from="<", to="\\u003c") | safe }}{% if page.slug == "about" %},
+      "mainEntity": {
+        "@type": "Person",
+        "@id": {{ person_id | json_encode | replace(from="<", to="\\u003c") | safe }},
+        "name": {{ author_name | json_encode | replace(from="<", to="\\u003c") | safe }},
+        "url": {{ current_url | json_encode | replace(from="<", to="\\u003c") | safe }}{% if job_title %},
+        "jobTitle": {{ job_title | json_encode | replace(from="<", to="\\u003c") | safe }}{% endif %}{% if config.extra.social %}{% set_global has_same_as = false %}{% for link in config.extra.social %}{% if link.url is starting_with(pat="http") %}{% if not has_same_as %},
+        "sameAs": [{% else %}, {% endif %}{{ link.url | json_encode | replace(from="<", to="\\u003c") | safe }}{% set_global has_same_as = true %}{% endif %}{% endfor %}{% if has_same_as %}]{% endif %}{% endif %}
+      }{% endif %}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ site_url | json_encode | replace(from="<", to="\\u003c") | safe }} },
+        { "@type": "ListItem", "position": 2, "name": {{ page.title | json_encode | replace(from="<", to="\\u003c") | safe }}, "item": {{ current_url | json_encode | replace(from="<", to="\\u003c") | safe }} }
+      ]
+    }
+{% elif section is defined %}
+    {
+      "@type": "CollectionPage",
+      "name": {{ section.title | json_encode | replace(from="<", to="\\u003c") | safe }},
+      "description": {{ meta_desc | json_encode | replace(from="<", to="\\u003c") | safe }},
+      "url": {{ current_url | json_encode | replace(from="<", to="\\u003c") | safe }}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ site_url | json_encode | replace(from="<", to="\\u003c") | safe }} },
+        { "@type": "ListItem", "position": 2, "name": {{ section.title | json_encode | replace(from="<", to="\\u003c") | safe }}, "item": {{ current_url | json_encode | replace(from="<", to="\\u003c") | safe }} }
+      ]
+    }
+{% elif term is defined and term.name %}
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ site_url | json_encode | replace(from="<", to="\\u003c") | safe }} },
+        { "@type": "ListItem", "position": 2, "name": "Tags", "item": {{ get_url(path="tags/") | json_encode | replace(from="<", to="\\u003c") | safe }} },
+        { "@type": "ListItem", "position": 3, "name": {{ ("#" ~ term.name) | json_encode | replace(from="<", to="\\u003c") | safe }}, "item": {{ current_url | json_encode | replace(from="<", to="\\u003c") | safe }} }
+      ]
+    }
+{% elif taxonomy is defined and taxonomy.name %}
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ site_url | json_encode | replace(from="<", to="\\u003c") | safe }} },
+        { "@type": "ListItem", "position": 2, "name": {{ taxonomy.name | capitalize | json_encode | replace(from="<", to="\\u003c") | safe }}, "item": {{ current_url | json_encode | replace(from="<", to="\\u003c") | safe }} }
+      ]
+    }
+{% endif %}
+  ]
+}
+</script>
+{% endif %}

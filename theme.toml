@@ -10,6 +10,11 @@ homepage = "https://github.com/YOUR_USERNAME"
 
 [extra]
 tagline = "Developer, writer, and builder of small reliable tools."
+seo_title = ""
+og_image = ""
+og_locale = "en_US"
+twitter_handle = ""
+job_title = ""
 recent_posts_limit = 5
 featured_projects_limit = 4
 footer_text = "Built with Zola & zola-catppuccin."

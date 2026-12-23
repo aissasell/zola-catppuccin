@@ -10,27 +10,8 @@
   } catch {}
   </script>
 
-  {% set page_title = config.title %}
-  {% if page is defined and page.title %}
-    {% set page_title = page.title ~ " | " ~ config.title %}
-  {% elif section is defined and section.title and section.relative_path != "_index.md" %}
-    {% set page_title = section.title ~ " | " ~ config.title %}
-  {% elif term is defined and term.name %}
-    {% set page_title = "#" ~ term.name ~ " | " ~ config.title %}
-  {% elif taxonomy is defined and taxonomy.name %}
-    {% set page_title = taxonomy.name | capitalize ~ " | " ~ config.title %}
-  {% endif %}
-  <title>{{ page_title }}</title>
-
-  {% set meta_desc = config.description | default(value="") %}
-  {% if page is defined and page.description %}
-    {% set meta_desc = page.description %}
-  {% elif section is defined and section.description %}
-    {% set meta_desc = section.description %}
-  {% endif %}
-  {% if meta_desc %}
-    <meta name="description" content="{{ meta_desc }}">
-  {% endif %}
+  {% block seo_head %}{% include "partials/seo.html" %}{% endblock seo_head %}
+  {% block robots %}{% endblock robots %}
 
   <link rel="stylesheet" href="{{ get_url(path='main.css', cachebust=true) }}">
 
@@ -158,7 +139,7 @@
       data-search-index="{{ get_url(path='search_index.' ~ search_lang ~ '.json') }}"
     >
       <div class="search-dialog__header">
-        <h1 id="search-dialog-title" class="search-dialog__title">Search</h1>
+        <h2 id="search-dialog-title" class="search-dialog__title">Search</h2>
         <form method="dialog" class="search-dialog__close-form">
           <button type="submit" class="search-dialog__close" aria-label="Close search">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
