@@ -34,11 +34,11 @@
           <a href="{{ projects_section.permalink }}">All projects →</a>
         </div>
         <div class="project-grid">
-          {% set shown_projects = 0 %}
+          {% set_global shown_projects = 0 %}
           {% for project in projects_section.pages %}
             {% if project.extra.featured is defined and project.extra.featured and shown_projects < featured_limit %}
               {{ <project_card page={project} /> }}
-              {% set shown_projects = shown_projects + 1 %}
+              {% set_global shown_projects = shown_projects + 1 %}
             {% endif %}
           {% endfor %}
           {% if shown_projects == 0 %}
