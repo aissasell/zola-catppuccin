@@ -49,7 +49,7 @@ author = "Your Name"
 tagline = "A short bio or tagline for your homepage hero."
 recent_posts_limit = 5
 featured_projects_limit = 4
-footer_text = "Built with Zola & zola-catppuccin."
+footer_text = "Built with [Zola](https://www.getzola.org/) & [zola-catppuccin](https://github.com/aissasell/zola-catppuccin)."
 custom_css = ["custom.css"]
 
 nav = [

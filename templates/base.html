@@ -117,7 +117,7 @@
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <p class="site-footer__meta">
-        © {{ now() | date(format="%Y") }} {{ config.extra.author | default(value=config.title) }} · {{ config.extra.footer_text | default(value="Built with Zola & zola-catppuccin.") }}
+        © {{ now() | date(format="%Y") }} {{ config.extra.author | default(value=config.title) }} · {{ config.extra.footer_text | default(value="Built with [Zola](https://www.getzola.org/) & [zola-catppuccin](https://github.com/aissasell/zola-catppuccin).") | markdown(inline=true) | safe }}
       </p>
       <ul class="site-footer__links">
         {% if config.extra.social %}
