@@ -50,6 +50,7 @@ tagline = "A short bio or tagline for your homepage hero."
 recent_posts_limit = 5
 featured_projects_limit = 4
 footer_text = "Built with Zola & zola-catppuccin."
+custom_css = ["custom.css"]
 
 nav = [
   { name = "Home", url = "/" },
@@ -85,7 +86,25 @@ Override any theme template by placing a file at the same path in your site's `t
 
 ## Customizing & Overriding
 
-Because Zola resolves files from your site root before checking `themes/zola-catppuccin/`, you can override any template or stylesheet locally in your site repository without modifying the theme.
+Because Zola resolves files from your site root before checking `themes/zola-catppuccin/`, you can override any template locally in your site repository without modifying the theme.
+
+### Adding custom CSS (without replacing `main.scss`)
+
+Zola replaces files whole rather than merging them, so creating your own `sass/main.scss` would drop the theme's styles unless you re-import them. Instead, load extra stylesheets via `extra.custom_css`:
+
+1. Create `sass/custom.scss` (compiled by Zola to `custom.css` when `compile_sass = true`) or `static/custom.css` in your site root:
+   ```scss
+   html {
+     font-size: 19px;
+   }
+   ```
+2. Register it under `[extra]` in your site's `config.toml`:
+   ```toml
+   [extra]
+   custom_css = ["custom.css"]
+   ```
+
+Each entry in `custom_css` is linked with `?h=...` cache-busting right after `main.css`, so your rules cleanly override the theme defaults.
 
 ## License
 

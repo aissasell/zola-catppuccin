@@ -14,6 +14,11 @@
   {% block robots %}{% endblock robots %}
 
   <link rel="stylesheet" href="{{ get_url(path='main.css', cachebust=true) }}">
+  {% if config.extra.custom_css is defined %}
+    {% for css in config.extra.custom_css %}
+      <link rel="stylesheet" href="{{ get_url(path=css, cachebust=true) }}">
+    {% endfor %}
+  {% endif %}
 
   {% if config.generate_feeds and config.feed_filenames %}
     {% for feed in config.feed_filenames %}

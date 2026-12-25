@@ -18,6 +18,7 @@ job_title = ""
 recent_posts_limit = 5
 featured_projects_limit = 4
 footer_text = "Built with Zola & zola-catppuccin."
+custom_css = []
 
 nav = [
   { name = "Home", url = "/" },
