@@ -2,25 +2,54 @@
 
 {% block content %}
 <div class="container">
-  <section class="hero">
-    <h1 class="hero__title">{{ section.title | default(value=config.title) }}</h1>
-    {% if section.description %}
-      <p class="hero__tagline">{{ section.description }}</p>
-    {% elif config.extra.tagline %}
-      <p class="hero__tagline">{{ config.extra.tagline }}</p>
+  {% set hero_avatar = "" %}
+  {% if config.extra.hero_avatar is defined and config.extra.hero_avatar %}
+    {% if config.extra.hero_avatar is starting_with(pat="http") %}
+      {% set hero_avatar = config.extra.hero_avatar %}
+    {% else %}
+      {% set hero_avatar = get_url(path=config.extra.hero_avatar) %}
     {% endif %}
-    {% if section.content %}
-      <div class="hero__intro prose">
-        {{ section.content | safe }}
+  {% endif %}
+  {% set hero_avatar_alt = config.extra.hero_avatar_alt | default(value="") %}
+  {% if not hero_avatar_alt %}
+    {% set hero_avatar_alt = config.extra.author | default(value=config.title) %}
+  {% endif %}
+
+  <section class="hero{% if hero_avatar %} hero--with-avatar{% endif %}">
+    {% if hero_avatar %}
+      <div class="hero__media">
+        <img
+          class="hero__avatar"
+          src="{{ hero_avatar }}"
+          alt="{{ hero_avatar_alt }}"
+          width="280"
+          height="280"
+          fetchpriority="high"
+          decoding="async"
+        >
       </div>
     {% endif %}
-    <div class="hero__actions">
-      {% if "projects/_index.md" in section.subsections %}
-        <a class="btn btn--primary" href="{{ get_url(path='projects/') }}">View projects</a>
+
+    <div class="hero__content">
+      <h1 class="hero__title">{{ section.title | default(value=config.title) }}</h1>
+      {% if section.description %}
+        <p class="hero__tagline">{{ section.description }}</p>
+      {% elif config.extra.tagline %}
+        <p class="hero__tagline">{{ config.extra.tagline }}</p>
       {% endif %}
-      {% if "blog/_index.md" in section.subsections %}
-        <a class="btn btn--secondary" href="{{ get_url(path='blog/') }}">Read the blog</a>
+      {% if section.content %}
+        <div class="hero__intro prose">
+          {{ section.content | safe }}
+        </div>
       {% endif %}
+      <div class="hero__actions">
+        {% if "projects/_index.md" in section.subsections %}
+          <a class="btn btn--primary" href="{{ get_url(path='projects/') }}">View projects</a>
+        {% endif %}
+        {% if "blog/_index.md" in section.subsections %}
+          <a class="btn btn--secondary" href="{{ get_url(path='blog/') }}">Read the blog</a>
+        {% endif %}
+      </div>
     </div>
   </section>
 

@@ -10,6 +10,8 @@ homepage = "https://github.com/YOUR_USERNAME"
 
 [extra]
 tagline = "Developer, writer, and builder of small reliable tools."
+hero_avatar = ""
+hero_avatar_alt = ""
 seo_title = ""
 og_image = ""
 og_locale = "en_US"

@@ -41,6 +41,42 @@
   gap: 0.75rem;
 }
 
+.hero--with-avatar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: center;
+
+  @media (min-width: 768px) {
+    grid-template-columns: clamp(11rem, 22vw, 17rem) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.25rem);
+  }
+}
+
+.hero__media {
+  width: clamp(7.5rem, 32vw, 10rem);
+  padding: 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-mantle);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--bg-crust) 35%, transparent);
+
+  @media (min-width: 768px) {
+    width: 100%;
+  }
+}
+
+.hero__avatar {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: calc(var(--radius-lg) - 0.25rem);
+}
+
+.hero__content {
+  min-width: 0;
+}
+
 // Buttons
 .btn {
   display: inline-flex;

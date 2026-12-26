@@ -47,6 +47,8 @@ dark_theme = "catppuccin-mocha"
 [extra]
 author = "Your Name"
 tagline = "A short bio or tagline for your homepage hero."
+hero_avatar = "" # e.g. "images/logo.png" (uses theme placeholder or your static/images/logo.png)
+hero_avatar_alt = "" # defaults to extra.author or config.title
 recent_posts_limit = 5
 featured_projects_limit = 4
 footer_text = "Built with [Zola](https://www.getzola.org/) & [zola-catppuccin](https://github.com/aissasell/zola-catppuccin)."
@@ -105,6 +107,14 @@ Zola replaces files whole rather than merging them, so creating your own `sass/m
    ```
 
 Each entry in `custom_css` is linked with `?h=...` cache-busting right after `main.css`, so your rules cleanly override the theme defaults.
+
+### Hero profile picture / logo
+
+The homepage hero supports an optional framed square profile picture or logo displayed to the **left** of the title, description, intro body, and action buttons on desktop (and stacked above the title on mobile):
+
+- **Disabled (default):** leave `hero_avatar = ""` (or omit it) in `config.toml` to keep the single-column hero.
+- **Built-in placeholder:** set `hero_avatar = "images/logo.png"` to display the theme's `static/images/logo.png`.
+- **Your own image:** drop your file at `static/images/logo.png` in your site root (Zola automatically overrides the theme's file), or set `hero_avatar` to another `static/` path (e.g. `"images/avatar.webp"`) or an `https://` URL. Optionally customize `hero_avatar_alt`.
 
 ## License
 
