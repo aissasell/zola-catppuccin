@@ -14,7 +14,7 @@ A minimal, zero-bundler portfolio and blog theme for [Zola](https://www.getzola.
 ## Installation (as a Git submodule)
 
 ```bash
-git submodule add -b main https://github.com/YOUR_USERNAME/zola-catppuccin.git themes/zola-catppuccin
+git submodule add -b main https://github.com/aissasell/zola-catppuccin.git themes/zola-catppuccin
 ```
 
 Then enable it in your site's `config.toml`:
