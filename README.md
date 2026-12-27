@@ -66,6 +66,11 @@ social = [
   { name = "GitHub", url = "https://github.com/YOUR_USERNAME" },
   { name = "Email", url = "mailto:you@example.com" },
 ]
+
+# Non-profile links displayed in the footer (not added to JSON-LD Person.sameAs)
+footer_links = [
+  { name = "Privacy", url = "/privacy/" },
+]
 ```
 
 ## Content Structure

@@ -127,6 +127,17 @@
             </li>
           {% endfor %}
         {% endif %}
+        {% if config.extra.footer_links %}
+          {% for link in config.extra.footer_links %}
+            <li>
+              {% if link.url is starting_with(pat="http") or link.url is starting_with(pat="mailto:") %}
+                <a href="{{ link.url }}"{% if link.url is starting_with(pat="http") %} rel="noopener noreferrer"{% endif %}>{{ link.name }}</a>
+              {% else %}
+                <a href="{{ get_url(path=link.url) }}">{{ link.name }}</a>
+              {% endif %}
+            </li>
+          {% endfor %}
+        {% endif %}
         {% if config.generate_feeds and config.feed_filenames %}
           <li><a href="{{ get_url(path=config.feed_filenames[0]) }}">Feed</a></li>
         {% endif %}
