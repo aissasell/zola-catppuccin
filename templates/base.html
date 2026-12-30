@@ -44,7 +44,26 @@
 
       <nav class="site-nav" aria-label="Main navigation">
         {% if config.extra.nav %}
-          <ul class="site-nav__list">
+          <button
+            type="button"
+            class="icon-btn menu-toggle"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+            aria-expanded="false"
+          >
+            <svg class="menu-toggle__icon menu-toggle__icon--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="6" y2="6"></line>
+              <line x1="4" x2="20" y1="12" y2="12"></line>
+              <line x1="4" x2="20" y1="18" y2="18"></line>
+            </svg>
+            <svg class="menu-toggle__icon menu-toggle__icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+            <span class="sr-only">Menu</span>
+          </button>
+          <ul id="site-menu" class="site-nav__list" popover="auto">
             {% for item in config.extra.nav %}
               {% set target_url = get_url(path=item.url) %}
               {% set is_active = false %}
@@ -191,6 +210,9 @@
   {% endif %}
 
   <script defer src="{{ get_url(path='js/theme-toggle.js', cachebust=true) }}"></script>
+  {% if config.extra.nav %}
+    <script defer src="{{ get_url(path='js/nav.js', cachebust=true) }}"></script>
+  {% endif %}
   {% if config.build_search_index %}
     <script defer src="{{ get_url(path='js/search.js', cachebust=true) }}"></script>
   {% endif %}
