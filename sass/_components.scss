@@ -387,6 +387,16 @@
     font-size: 0.95rem;
     color: var(--subtext-1);
   }
+
+  @media (max-width: 499.98px) {
+    &__description {
+      display: none;
+    }
+
+    .pill-list {
+      margin-top: 0.65rem;
+    }
+  }
 }
 
 // Project links banner on detail pages
